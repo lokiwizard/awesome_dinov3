@@ -1,0 +1,18 @@
+# 类别数量
+nc: 3
+task: detect
+
+backbone:
+  - [-1, 1, DINOBackbone, ["convnext_base", True]]  # 0
+  - [0, 1, Index, [256, 0]]  # 1
+  - [0, 1, Index, [512, 1]]  # 2
+  - [0, 1, Index, [1024, 2]]  # 3
+
+
+head:
+  - [[1,2,3], 1, Detect, [nc]]
+
+
+
+
+
